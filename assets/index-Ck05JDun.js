@@ -17,8 +17,8 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
         <g class="node ${n?`on`:`dim`}" data-region="${e}" title="${e}">
           <circle cx="${t.x}" cy="${t.y}" r="${n?4.2:3}" />
           <text x="${t.x+6}" y="${t.y-6}">${t.label}</text>
-        </g>`}).join(``);let l={overview:`Full route: eye → visual relay → visual cortex → motor cortex → striatum`,methods:`I followed one route on this map, from seeing to moving.`,seeing:`This section: eye → LGd → VISp (signals travel forward).`,deciding:`This section: motor cortex → CP (striatum).`,cells:`This section: VISal → VISp and MOp → CP can change by cell type.`,explore:`Explore: pick a start (try MOp) and see where dye goes.`,wrap:`Back to the full route from seeing toward moving.`};i&&(i.textContent=l[e]||l.overview)}var T={open:`overview`,methods:`methods`,"ch-see":`seeing`,"ch-act":`deciding`,"ch-cells":`cells`,explore:`explore`,end:`wrap`,sources:`wrap`},E={open:null,methods:null,"ch-see":`seeing`,"ch-act":`deciding`,"ch-cells":`cells`,explore:`explore`,end:null,sources:null};function D(){let e=document.querySelectorAll(`section[id]`),t=document.querySelectorAll(`[data-route-progress]`),n=e=>{t.forEach(t=>{t.querySelectorAll(`[data-step]`).forEach(t=>{t.classList.toggle(`current`,t.dataset.step===e)})})},r=new IntersectionObserver(e=>{let t=e.filter(e=>e.isIntersecting).sort((e,t)=>t.intersectionRatio-e.intersectionRatio);if(!t.length)return;let r=t[0].target.id;w(T[r]||`overview`),n(E[r])},{rootMargin:`-20% 0px -45% 0px`,threshold:[.15,.35,.6]});e.forEach(e=>r.observe(e)),w(`overview`)}function O(e){return`<p class="route-progress" data-route-progress>
-    ${[[`seeing`,`Seeing`],[`deciding`,`Deciding`],[`cells`,`Cell types`],[`explore`,`Explore`]].map(([t,n])=>`<span data-step="${t}" class="${t===e?`current`:``}">${n}</span>`).join(` <span class="sep">/</span> `)}
+        </g>`}).join(``);let l={overview:`Rough route through the article: eye → LGd → VISp → motor cortex → CP`,methods:`The map marks the regions I follow from vision toward movement.`,seeing:`Vision section: eye → LGd → VISp.`,deciding:`Striatum section: motor cortex → CP.`,cells:`Mouse types: VISal → VISp and MOp → CP can differ under Cre.`,explore:`Explorer: try Primary motor (MOp) and see where dye goes.`,wrap:`Same route again, with the usual caveats about mouse data and dye.`};i&&(i.textContent=l[e]||l.overview)}var T={open:`overview`,methods:`methods`,"ch-see":`seeing`,"ch-act":`deciding`,"ch-cells":`cells`,explore:`explore`,end:`wrap`,sources:`wrap`},E={open:`intro`,methods:`data`,"ch-see":`vision`,"ch-act":`striatum`,"ch-cells":`mice`,explore:`explore`,end:`limits`,sources:`limits`};function D(){let e=document.querySelectorAll(`section[id]`),t=document.querySelectorAll(`[data-route-progress]`),n=e=>{t.forEach(t=>{t.querySelectorAll(`[data-step]`).forEach(t=>{t.classList.toggle(`current`,t.dataset.step===e)})})},r=new IntersectionObserver(e=>{let t=e.filter(e=>e.isIntersecting).sort((e,t)=>t.intersectionRatio-e.intersectionRatio);if(!t.length)return;let r=t[0].target.id;w(T[r]||`overview`),n(E[r])},{rootMargin:`-20% 0px -45% 0px`,threshold:[.15,.35,.6]});e.forEach(e=>r.observe(e)),w(`overview`)}function O(e){return`<p class="route-progress" data-route-progress>
+    ${[[`intro`,`Intro`],[`data`,`The data`],[`vision`,`Vision`],[`striatum`,`Striatum`],[`mice`,`Mouse types`],[`explore`,`Explore`],[`limits`,`Limitations`]].map(([t,n])=>`<span data-step="${t}" class="${t===e?`current`:``}">${n}</span>`).join(` <span class="sep">/</span> `)}
   </p>`}var k=/("(?:[^\\"]|\\.)*")|[:,]/g;function ee(e,t={}){let n=JSON.stringify([1],void 0,t.indent===void 0?2:t.indent).slice(2,-3),r=n===``?1/0:t.maxLength===void 0?80:t.maxLength,{replacer:i}=t;return(function e(t,a,o){t&&typeof t.toJSON==`function`&&(t=t.toJSON());let s=JSON.stringify(t,i);if(s===void 0)return s;let c=r-a.length-o;if(s.length<=c){let e=s.replace(k,(e,t)=>t||`${e} `);if(e.length<=c)return e}if(i!=null&&(t=JSON.parse(s),i=void 0),typeof t==`object`&&t){let r=a+n,i=[],o=0,s,c;if(Array.isArray(t)){s=`[`,c=`]`;let{length:n}=t;for(;o<n;o++)i.push(e(t[o],r,o===n-1?0:1)||`null`)}else{s=`{`,c=`}`;let n=Object.keys(t),{length:a}=n;for(;o<a;o++){let s=n[o],c=`${JSON.stringify(s)}: `,l=e(t[s],r,c.length+(o===a-1?0:1));l!==void 0&&i.push(c+l)}}if(i.length>0)return[s,n+i.join(`,\n${r}`),c].join(`\n${a}`)}return s})(e,``,0)}function te(e,t,n){return e.fields=t||[],e.fname=n,e}function A(e){return e==null?null:e.fname}function ne(e){return e==null?null:e.fields}function re(e){return e.length===1?ie(e[0]):ae(e)}var ie=e=>function(t){return t[e]},ae=e=>{let t=e.length;return function(n){for(let r=0;r<t;++r)n=n[e[r]];return n}};function j(e){throw Error(e)}function oe(e){let t=[],n=e.length,r=null,i=0,a=``,o,s,c;e+=``;function l(){t.push(a+e.substring(o,s)),a=``,o=s+1}for(o=s=0;s<n;++s)if(c=e[s],c===`\\`)a+=e.substring(o,s++),o=s;else if(c===r)l(),r=null,i=-1;else if(r)continue;else o===i&&c===`"`||o===i&&c===`'`?(o=s+1,r=c):c===`.`&&!i?s>o?l():o=s+1:c===`[`?(s>o&&l(),i=o=s+1):c===`]`&&(i||j(`Access path missing open bracket: `+e),i>0&&l(),i=0,o=s+1);return i&&j(`Access path missing closing bracket: `+e),r&&j(`Access path missing closing quote: `+e),s>o&&(s++,l()),t}function se(e,t,n){let r=oe(e);return e=r.length===1?r[0]:e,te((n&&n.get||re)(r),[e],t||e)}var ce=se(`id`),le=te(e=>e,[],`identity`),ue=te(()=>0,[],`zero`),de=te(()=>1,[],`one`),fe=te(()=>!0,[],`true`),pe=te(()=>!1,[],`false`),me=new Set(Object.getOwnPropertyNames(Object.prototype));function he(e,t,n){let r=[t].concat([].slice.call(n));console[e].apply(console,r)}function ge(e,t){let n=arguments.length>2&&arguments[2]!==void 0?arguments[2]:he,r=e||0;return{level(e){return arguments.length?(r=+e,this):r},error(){return r>=1&&n(t||`error`,`ERROR`,arguments),this},warn(){return r>=2&&n(t||`warn`,`WARN`,arguments),this},info(){return r>=3&&n(t||`log`,`INFO`,arguments),this},debug(){return r>=4&&n(t||`log`,`DEBUG`,arguments),this}}}var M=Array.isArray;function N(e){return e===Object(e)}var _e=e=>e!==`__proto__`;function ve(){return[...arguments].reduce((e,t)=>{for(let n in t)if(n===`signals`)e.signals=be(e.signals,t.signals);else{let r=n===`legend`?{layout:1}:n===`style`||null;ye(e,n,t[n],r)}return e},{})}function ye(e,t,n,r){if(!_e(t))return;let i,a;if(N(n)&&!M(n))for(i in a=N(e[t])?e[t]:e[t]={},n)r&&(r===!0||r[i])?ye(a,i,n[i]):_e(i)&&(a[i]=n[i]);else e[t]=n}function be(e,t){if(e==null)return t;let n={},r=[];function i(e){n[e.name]||(n[e.name]=1,r.push(e))}return t.forEach(i),e.forEach(i),r}function xe(e){return e[e.length-1]}function Se(e){return e==null||e===``?null:+e}var Ce=e=>t=>e*Math.exp(t),we=e=>t=>Math.log(e*t),Te=e=>t=>Math.sign(t)*Math.log1p(Math.abs(t/e)),Ee=e=>t=>Math.sign(t)*Math.expm1(Math.abs(t))*e,De=e=>t=>t<0?-((-t)**+e):t**+e;function Oe(e,t,n,r){let i=n(e[0]),a=n(xe(e)),o=(a-i)*t;return[r(i-o),r(a-o)]}function ke(e,t){return Oe(e,t,Se,le)}function Ae(e,t){var n=Math.sign(e[0]);return Oe(e,t,we(n),Ce(n))}function je(e,t,n){return Oe(e,t,De(n),De(1/n))}function Me(e,t,n){return Oe(e,t,Te(n),Ee(n))}function Ne(e,t,n,r,i){let a=r(e[0]),o=r(xe(e)),s=t==null?(a+o)/2:r(t);return[i(s+(a-s)*n),i(s+(o-s)*n)]}function Pe(e,t,n){return Ne(e,t,n,Se,le)}function Fe(e,t,n){let r=Math.sign(e[0]);return Ne(e,t,n,we(r),Ce(r))}function Ie(e,t,n,r){return Ne(e,t,n,De(r),De(1/r))}function Le(e,t,n,r){return Ne(e,t,n,Te(r),Ee(r))}function Re(e){return 1+~~(new Date(e).getMonth()/3)}function ze(e){return 1+~~(new Date(e).getUTCMonth()/3)}function P(e){return e==null?[]:M(e)?e:[e]}function Be(e,t,n){let r=e[0],i=e[1],a;return i<r&&(a=i,i=r,r=a),a=i-r,a>=n-t?[t,n]:[r=Math.min(Math.max(r,t),n-a),r+a]}function Ve(e){return typeof e==`function`}var He=`descending`;function Ue(e,t,n){n||={},t=P(t)||[];let r=[],i=[],a={},o=n.comparator||Ge;return P(e).forEach((e,o)=>{e!=null&&(r.push(t[o]===He?-1:1),i.push(e=Ve(e)?e:se(e,null,n)),(ne(e)||[]).forEach(e=>a[e]=1))}),i.length===0?null:te(o(i,r),Object.keys(a))}var We=(e,t)=>(e<t||e==null)&&t!=null?-1:(e>t||t==null)&&e!=null?1:(t=t instanceof Date?+t:t,(e=e instanceof Date?+e:e)!==e&&t===t?-1:+(t!==t&&e===e)),Ge=(e,t)=>e.length===1?eee(e[0],t[0]):tee(e,t,e.length),eee=(e,t)=>function(n,r){return We(e(n),e(r))*t},tee=(e,t,n)=>(t.push(0),function(r,i){let a,o=0,s=-1;for(;o===0&&++s<n;)a=e[s],o=We(a(r),a(i));return o*t[s]});function Ke(e){return Ve(e)?e:()=>e}function qe(e,t){let n;return r=>{n&&clearTimeout(n),n=setTimeout(()=>(t(r),n=null),e)}}function Je(e){for(let t,n,r=1,i=arguments.length;r<i;++r)for(n in t=arguments[r],t)e[n]=t[n];return e}function Ye(e,t){let n=0,r,i,a,o;if(e&&(r=e.length)){if(t==null){for(i=e[n];n<r&&(i==null||i!==i);i=e[++n]);for(a=o=i;n<r;++n)i=e[n],i!=null&&(i<a&&(a=i),i>o&&(o=i))}else{for(i=t(e[n]);n<r&&(i==null||i!==i);i=t(e[++n]));for(a=o=i;n<r;++n)i=t(e[n]),i!=null&&(i<a&&(a=i),i>o&&(o=i))}}return[a,o]}function Xe(e,t){let n=e.length,r=-1,i,a,o,s,c;if(t==null){for(;++r<n;)if(a=e[r],a!=null&&a>=a){i=o=a;break}if(r===n)return[-1,-1];for(s=c=r;++r<n;)a=e[r],a!=null&&(i>a&&(i=a,s=r),o<a&&(o=a,c=r))}else{for(;++r<n;)if(a=t(e[r],r,e),a!=null&&a>=a){i=o=a;break}if(r===n)return[-1,-1];for(s=c=r;++r<n;)a=t(e[r],r,e),a!=null&&(i>a&&(i=a,s=r),o<a&&(o=a,c=r))}return[s,c]}function F(e,t){return Object.hasOwn(e,t)}var Ze={};function Qe(e){let t={},n;function r(e){return F(t,e)&&t[e]!==Ze}let i={size:0,empty:0,object:t,has:r,get(e){return r(e)?t[e]:void 0},set(e,n){return r(e)||(++i.size,t[e]===Ze&&--i.empty),t[e]=n,this},delete(e){return r(e)&&(--i.size,++i.empty,t[e]=Ze),this},clear(){i.size=i.empty=0,i.object=t={}},test(e){return arguments.length?(n=e,i):n},clean(){let e={},r=0;for(let i in t){let a=t[i];a===Ze||n&&n(a)||(e[i]=a,++r)}i.size=r,i.empty=0,i.object=t=e}};return e&&Object.keys(e).forEach(t=>{i.set(t,e[t])}),i}function $e(e,t,n,r,i,a){if(!n&&n!==0)return a;let o=+n,s=e[0],c=xe(e),l;c<s&&(l=s,s=c,c=l),l=Math.abs(t-s);let u=Math.abs(c-t);return l<u&&l<=o?r:u<=o?i:a}function I(e,t,n){let r=e.prototype=Object.create(t.prototype);return Object.defineProperty(r,"constructor",{value:e,writable:!0,enumerable:!0,configurable:!0}),Je(r,n)}function et(e,t,n,r){let i=t[0],a=t[t.length-1],o;return i>a&&(o=i,i=a,a=o),n=n===void 0||n,r=r===void 0||r,(n?i<=e:i<e)&&(r?e<=a:e<a)}function tt(e){return typeof e==`boolean`}function nt(e){return Object.prototype.toString.call(e)===`[object Date]`}function rt(e){return e&&Ve(e[Symbol.iterator])}function it(e){return typeof e==`number`}function at(e){return Object.prototype.toString.call(e)===`[object RegExp]`}function L(e){return typeof e==`string`}function ot(e,t,n){e&&=t?P(e).map(e=>e.replace(/\\(.)/g,`$1`)):P(e);let r=e&&e.length,i=n&&n.get||re,a=e=>i(t?[e]:oe(e)),o;if(!r)o=function(){return``};else if(r===1){let t=a(e[0]);o=function(e){return``+t(e)}}else{let t=e.map(a);o=function(e){let n=``+t[0](e),i=0;for(;++i<r;)n+=`|`+t[i](e);return n}}return te(o,e,`key`)}function st(e,t){let n=e[0],r=xe(e),i=+t;return i?i===1?r:n+i*(r-n):n}var nee=1e4;function ct(e){e=+e||nee;let t,n,r,i=()=>{t={},n={},r=0},a=(i,a)=>(++r>e&&(n=t,t={},r=1),t[i]=a);return i(),{clear:i,has:e=>F(t,e)||F(n,e),get:e=>F(t,e)?t[e]:F(n,e)?a(e,n[e]):void 0,set:(e,n)=>F(t,e)?t[e]=n:a(e,n)}}function lt(e,t,n,r){let i=t.length,a=n.length;if(!a)return t;if(!i)return n;let o=r||new t.constructor(i+a),s=0,c=0,l=0;for(;s<i&&c<a;++l)o[l]=e(t[s],n[c])>0?n[c++]:t[s++];for(;s<i;++s,++l)o[l]=t[s];for(;c<a;++c,++l)o[l]=n[c];return o}function ut(e,t){let n=``;for(;--t>=0;)n+=e;return n}function dt(e,t,n,r){let i=n||` `,a=e+``,o=t-a.length;return o<=0?a:r===`left`?ut(i,o)+a:r===`center`?ut(i,~~(o/2))+a+ut(i,Math.ceil(o/2)):a+ut(i,o)}function ft(e){return e&&xe(e)-e[0]||0}function R(e){return M(e)?`[`+e.map(R)+`]`:N(e)||L(e)?JSON.stringify(e).replace(`\u2028`,`\\u2028`).replace(`\u2029`,`\\u2029`):e}function pt(e){return e==null||e===``?null:!e||e===`false`||e===`0`?!1:!!e}var mt=e=>it(e)||nt(e)?e:Date.parse(e);function ht(e,t){return t||=mt,e==null||e===``?null:t(e)}function gt(e){return e==null||e===``?null:e+``}function _t(e){let t={},n=e.length;for(let r=0;r<n;++r)t[e[r]]=!0;return t}function vt(e,t,n,r){let i=r??`…`,a=e+``,o=a.length,s=Math.max(0,t-i.length);return o<=t?a:n===`left`?i+a.slice(o-s):n===`center`?a.slice(0,Math.ceil(s/2))+i+a.slice(o-~~(s/2)):a.slice(0,s)+i}function yt(e,t,n){if(e){if(t){let r=e.length;for(let i=0;i<r;++i){let r=t(e[i]);r&&n(r,i,e)}}else e.forEach(n)}}var bt={},xt={},St=34,Ct=10,wt=13;function Tt(e){return Function(`d`,`return {`+e.map(function(e,t){return JSON.stringify(e)+`: d[`+t+`] || ""`}).join(`,`)+`}`)}function Et(e,t){var n=Tt(e);return function(r,i){return t(n(r),i,e)}}function Dt(e){var t=Object.create(null),n=[];return e.forEach(function(e){for(var r in e)r in t||n.push(t[r]=r)}),n}function Ot(e,t){var n=e+``,r=n.length;return r<t?Array(t-r+1).join(0)+n:n}function kt(e){return e<0?`-`+Ot(-e,6):e>9999?`+`+Ot(e,6):Ot(e,4)}function At(e){var t=e.getUTCHours(),n=e.getUTCMinutes(),r=e.getUTCSeconds(),i=e.getUTCMilliseconds();return isNaN(e)?`Invalid Date`:kt(e.getUTCFullYear())+`-`+Ot(e.getUTCMonth()+1,2)+`-`+Ot(e.getUTCDate(),2)+(i?`T`+Ot(t,2)+`:`+Ot(n,2)+`:`+Ot(r,2)+`.`+Ot(i,3)+`Z`:r?`T`+Ot(t,2)+`:`+Ot(n,2)+`:`+Ot(r,2)+`Z`:n||t?`T`+Ot(t,2)+`:`+Ot(n,2)+`Z`:``)}function jt(e){var t=RegExp(`["`+e+`
 \r]`),n=e.charCodeAt(0);function r(e,t){var n,r,a=i(e,function(e,i){if(n)return n(e,i-1);r=e,n=t?Et(e,t):Tt(e)});return a.columns=r||[],a}function i(e,t){var r=[],i=e.length,a=0,o=0,s,c=i<=0,l=!1;e.charCodeAt(i-1)===Ct&&--i,e.charCodeAt(i-1)===wt&&--i;function u(){if(c)return xt;if(l)return l=!1,bt;var t,r=a,o;if(e.charCodeAt(r)===St){for(;a++<i&&e.charCodeAt(a)!==St||e.charCodeAt(++a)===St;);return(t=a)>=i?c=!0:(o=e.charCodeAt(a++))===Ct?l=!0:o===wt&&(l=!0,e.charCodeAt(a)===Ct&&++a),e.slice(r+1,t-1).replace(/""/g,`"`)}for(;a<i;){if((o=e.charCodeAt(t=a++))===Ct)l=!0;else if(o===wt)l=!0,e.charCodeAt(a)===Ct&&++a;else if(o!==n)continue;return e.slice(r,t)}return c=!0,e.slice(r,i)}for(;(s=u())!==xt;){for(var d=[];s!==bt&&s!==xt;)d.push(s),s=u();t&&(d=t(d,o++))==null||r.push(d)}return r}function a(t,n){return t.map(function(t){return n.map(function(e){return u(t[e])}).join(e)})}function o(t,n){return n??=Dt(t),[n.map(u).join(e)].concat(a(t,n)).join(`
 `)}function s(e,t){return t??=Dt(e),a(e,t).join(`
@@ -221,25 +221,33 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
         <p class="byline">Manasvini Kothari</p>
 
         <section id="open">
+          ${O(`intro`)}
+          <p class="step-label">Intro</p>
           <p>
-            Every time you see something and react to it, a signal has to get
-            from the part of your brain that sees to the part that moves you. I
-            wanted to actually look at that path instead of just hearing that
-            the brain has billions of neurons.
+            For this final project I looked at the Allen Mouse Brain
+            Connectivity Atlas. I was curious about what happens in the brain
+            between seeing something and actually moving in response to it, and
+            this dataset lets you follow some of those connections.
           </p>
           <p>
-            Mice are used for this work because their overall brain layout is
-            close enough to ours to study, and these dye injections cannot be
-            done in people. I am not a neuroscientist. I pulled a public sample
-            and followed one route on the map at right (or above, on a phone).
+            Mice are used because their overall brain layout is close enough to
+            ours to study, and these dye injections cannot be done in people. The
+            map on the side (or above, on a phone) marks the rough route I follow
+            through the page.
           </p>
         </section>
 
         <section id="methods">
-          <p class="step-label">Before the findings</p>
-          <h2>How the dye experiments work</h2>
-          <p class="inline-map">On the sticky map: the full route from eye to striatum.</p>
-          <p>The Allen Institute ran these experiments in mice. Roughly:</p>
+          ${O(`data`)}
+          <p class="step-label">The data</p>
+          <h2>How the dye experiments are collected</h2>
+          <p class="inline-map">The sticky map shows the regions on that route.</p>
+          <p>
+            Researchers inject a fluorescent dye into one region of a mouse
+            brain, wait a few weeks for it to spread along the neurons, then
+            slice and image the brain to see which other regions picked up the
+            dye. In short:
+          </p>
           <ol class="steps">
             <li>Inject fluorescent dye into one starting region.</li>
             <li>Wait while the dye travels along outgoing axons.</li>
@@ -249,29 +257,31 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
           </ol>
           <p>
             The value I plot is how strongly a destination lit up relative to
-            dye at the start. I used 262 experiments across 20 regions, and I
-            followed one route on this map, from seeing to moving.
+            dye at the start. I took 262 of these experiments covering 20
+            regions, and the map shows the rough route I follow through the
+            article.
           </p>
         </section>
 
         <section id="ch-see">
-          ${O(`seeing`)}
-          <p class="step-label">Step 1 · Seeing</p>
-          <h2>Signals from the eyes travel forward, not back</h2>
+          ${O(`vision`)}
+          <p class="step-label">Vision</p>
+          <h2>Most of the visual signal goes one way</h2>
           <p class="inline-map">Map highlight: eye → LGd → VISp.</p>
           <p>
-            First stop is vision. Signals from the eyes pass through a relay
-            called <code>LGd</code> (visual thalamus) and then into primary
-            visual cortex (<code>VISp</code>). Dye going forward along that path
-            averages about 5.18 (n = 12). The reverse, VISp back to LGd, averages
-            about 0.19 (n = 27), roughly 27 times weaker.
+            Information from the eyes goes through a relay in the thalamus
+            called <code>LGd</code> before it gets to primary visual cortex
+            (<code>VISp</code>). The dye going from LGd into VISp averages about
+            5.18 (n = 12). From VISp back to LGd it averages about 0.19 (n = 27),
+            around 27 times weaker, so in this data the connection mostly goes
+            one way.
           </p>
           <div class="figure">
-            <p class="look"><strong>Look at ①</strong> on the top blue bar: that is LGd → VISp, the forward path.</p>
+            <p class="look">Look at ① on the top blue bar. That is LGd → VISp.</p>
             <div class="chart" id="direction-chart"></div>
             <p class="caption">
-              Figure 1. Forward vs reverse averages for a few pairs. Top pair is
-              the vision story.
+              Figure 1. Forward vs reverse averages for a few pairs. The top pair
+              is the vision comparison.
             </p>
             <div class="try-row">
               <button type="button" class="try-btn" id="btn-show-reverse">Show me the reverse (VISp to LGd)</button>
@@ -281,25 +291,25 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
         </section>
 
         <section id="ch-act">
-          ${O(`deciding`)}
-          <p class="step-label">Step 2 · Deciding</p>
+          ${O(`striatum`)}
+          <p class="step-label">Striatum</p>
           <h2>Motor cortex sends the most dye to the striatum</h2>
           <p class="inline-map">Map highlight: MOs / MOp → CP.</p>
           <p>
-            Further along, a lot of cortex sends dye into the caudoputamen
-            (<code>CP</code>). It is part of the striatum, which helps choose and
-            start movements, and it is the area affected in Parkinson's disease.
-            I am not claiming these maps explain that illness. The strongest
-            averages here are secondary motor cortex (<code>MOs</code>, about
-            8.09) and primary motor cortex (<code>MOp</code>, about 7.67). That
-            surprised me, how much of the brain reports to this one place.
+            The caudoputamen (<code>CP</code>) is part of the striatum. The
+            striatum is involved in picking and starting movements, and it is
+            also the area affected in Parkinson's. A lot of different regions
+            send dye there, but the two motor areas send the most.
+            Secondary motor cortex (<code>MOs</code>) averages about 8.09, and
+            primary motor cortex (<code>MOp</code>) about 7.67. I did not expect
+            them to sit this much higher than everything else.
           </p>
           <div class="figure">
-            <p class="look"><strong>Look at ①</strong> on the top bar: secondary motor into CP. The next bar is primary motor.</p>
+            <p class="look">Look at ① on the top bar (MOs into CP). The next bar is MOp.</p>
             <div class="chart" id="hub-chart"></div>
             <p class="caption">
-              Figure 2. Who lights up CP, sorted high to low. Darker bars are
-              motor cortex when highlighted.
+              Figure 2. Starts that light up CP, sorted high to low. Darker bars
+              are motor cortex when highlighted.
             </p>
             <div class="try-row">
               <button type="button" class="try-btn" id="btn-highlight-motor">Highlight motor cortex</button>
@@ -309,20 +319,22 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
         </section>
 
         <section id="ch-cells">
-          ${O(`cells`)}
-          <p class="step-label">Step 3 · Cell types</p>
-          <h2>The same region sends differently depending on cell type</h2>
+          ${O(`mice`)}
+          <p class="step-label">Mouse types</p>
+          <h2>Wild type and Cre mice don't always agree</h2>
           <p class="inline-map">Map highlight: VISal → VISp and MOp → CP.</p>
           <p>
-            The mice come in two kinds. In wild type mice the dye lights up
-            every cell type at the injection spot. In Cre mice only one type
-            lights up. When I switch between them, some paths change a lot.
-            <code>VISal</code> → <code>VISp</code> drops in Cre.
-            <code>MOp</code> → <code>CP</code> rises. So one region is not one
-            wire.
+            The atlas uses two kinds of mice. In wild type mice the dye gets
+            taken up by all the cell types at the injection site. In Cre mice it
+            only gets taken up by one specific type. When I switch between the
+            two here, some connections change quite a bit.
+            <code>VISal</code> → <code>VISp</code> is weaker under Cre, while
+            <code>MOp</code> → <code>CP</code> is stronger. That suggests
+            different cell types in the same region do not all project to the
+            same places.
           </p>
           <div class="figure">
-            <p class="look"><strong>Look at ①</strong> VISal → VISp and <strong>②</strong> MOp → CP. Those two move in opposite directions under Cre.</p>
+            <p class="look">Look at ① (VISal → VISp) and ② (MOp → CP). They move in opposite directions under Cre.</p>
             <div class="chart" id="geno-chart"></div>
             <p class="caption">
               Figure 3. Same paths under wild type (blue) vs Cre (orange).
@@ -337,11 +349,11 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
 
         <section id="explore">
           ${O(`explore`)}
-          <p class="step-label">Step 4 · Explore</p>
-          <h2>Pick a start and watch the other charts update</h2>
+          <p class="step-label">Explore</p>
+          <h2>You can pick a starting region and look around</h2>
           <p id="bridge-copy">
             The three views below share one selection. Pick a starting region,
-            click a square, and the injection map and ranking update.
+            click a square in the matrix, and the other two charts update.
           </p>
           <div class="try-row">
             <button type="button" class="try-btn" id="btn-load-mop">Load Primary motor in the explorer</button>
@@ -381,13 +393,14 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
         </section>
 
         <section id="end">
-          <p class="step-label">Wrap up</p>
-          <h2>Limitations</h2>
+          ${O(`limits`)}
+          <p class="step-label">Limitations</p>
+          <h2>These are rough patterns, not a full wiring diagram</h2>
           <p>
-            This is mouse data and a small sample, and dye is not the same as an
-            electrical signal. Cre lines label different cell classes, and I did
-            not dig into which Cre driver is which. Still, it gave me a real
-            picture of how seeing turns into doing along this route.
+            This is only mouse data and a fairly small sample, and dye spreading
+            is not the same thing as neurons firing, so I would treat these as
+            rough patterns. Cre lines also label different cell classes, and I
+            did not dig into which Cre driver is which.
           </p>
         </section>
 
