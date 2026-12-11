@@ -223,10 +223,9 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
       <p class="measure">
         The plotted quantity is <strong>normalized projection volume</strong>:
         measured label in a destination region divided by label at the injection
-        site (Allen Mouse Brain Connectivity Atlas). Means average the
-        experiments that contribute a positive value for that start → destination
-        pair. Self-connections are omitted. Missing pairs are absent, not plotted
-        as zero.
+        site (Allen Mouse Brain Connectivity Atlas). Self-connections are omitted.
+        For how zeros and missing rows enter the Figure 1 means, see the caption
+        under that figure.
       </p>
     </section>
 
@@ -246,8 +245,13 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
       </div>
       <p class="caption">
         <strong id="direction-finding">Loading comparison…</strong>
-        Same 0–9 axis in every view. Values are normalized projection volume in
-        this sample, not electrical signals.
+        Values are normalized projection volume, not electrical signals.
+        Means average experiments with a measured positive value for that pair;
+        the matrix pipeline also skips non-positive rows when building other
+        cells. For this figure, every start in the sample contributed a positive
+        value (12 of 12 relay starts; 16 of 16 primary visual starts), so no
+        real zeros were dropped here and the ~27× gap is unchanged if zeros are
+        considered.
       </p>
       <div class="view-controls" role="group" aria-label="Projection direction view">
         <span class="label">Show</span>
@@ -385,9 +389,8 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
       <p>
         This is a small mouse sample. Dye labeling is not the same as neurons
         firing, and averages hide experiment-to-experiment spread (visible as
-        dots in Figure 1). The sample shows which regions tend to send more labeled
-        fibers where, and that those patterns can change with the labeled cell
-        group.
+        dots in Figure 1). The maps show measured labeling patterns in the sample,
+        not which connections a mouse actually used when it ran.
       </p>
     </section>
 
