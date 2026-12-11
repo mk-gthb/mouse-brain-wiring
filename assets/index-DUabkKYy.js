@@ -190,217 +190,194 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
   <circle r="2" cy="8" cx="2"></circle>
   <circle r="2" cy="8" cx="8"></circle>
   <circle r="2" cy="8" cx="14"></circle>
-</svg>`,ime=`chart-wrapper`;function ame(e){return typeof e==`function`}function W$(e,t,n,r){let i=`<html><head>${t}</head><body><pre><code class="json">`,a=`</code></pre>${n}</body></html>`,o=window.open(``);o.document.write(i+e+a),o.document.title=`${H$[r]} JSON Source`}function ome(e,t){if(e.$schema){let n=NZ(e.$schema);t&&t!==n.library&&console.warn(`The given visualization spec is written in ${H$[n.library]}, but mode argument sets ${H$[t]??t}.`);let r=n.library;return L$(U$[r],`^${n.version.slice(1)}`)||console.warn(`The input spec uses ${H$[r]} ${n.version}, but the current version of ${H$[r]} is v${U$[r]}.`),r}return`mark`in e||`encoding`in e||`layer`in e||`hconcat`in e||`vconcat`in e||`facet`in e||`repeat`in e?`vega-lite`:`marks`in e||`signals`in e||`scales`in e||`axes`in e?`vega`:t??`vega`}function G$(e){return!!(e&&`load`in e)}function K$(e){return G$(e)?e:z$.loader(e)}function sme(e){let t=e.usermeta?.embedOptions??{};return F(t.defaultStyle)&&(t.defaultStyle=!1),t}async function q$(e,t,n={}){let r,i;F(t)?(i=K$(n.loader),r=JSON.parse(await i.load(t))):r=t;let a=sme(r),o=a.loader;(!i||o)&&(i=K$(n.loader??o));let s=await J$(a,i),c=await J$(n,i),l={...R$(c,s),config:se(c.config??{},s.config??{})};return await lme(e,r,l,i)}async function J$(e,t){let n=F(e.config)?JSON.parse(await t.load(e.config)):e.config??{},r=F(e.patch)?JSON.parse(await t.load(e.patch)):e.patch;return{...e,...r?{patch:r}:{},...n?{config:n}:{}}}function cme(e){let t=e.getRootNode?e.getRootNode():document;return t instanceof ShadowRoot?{root:t,rootContainer:t}:{root:document,rootContainer:document.head??document.body}}async function lme(e,t,n={},r){let i=n.theme?se(jfe[n.theme],n.config??{}):n.config,a=We(n.actions)?n.actions:R$({},eme,n.actions??{}),o={...tme,...n.i18n},s=n.renderer??`canvas`,c=n.logLevel??z$.Warn,l=n.downloadFileName??`visualization`,u=typeof e==`string`?document.querySelector(e):e;if(!u)throw Error(`${e} does not exist`);if(n.defaultStyle!==!1){let e=`vega-embed-style`,{root:t,rootContainer:r}=cme(u);if(!t.getElementById(e)){let t=document.createElement(`style`);t.id=e,t.innerHTML=n.defaultStyle===void 0||n.defaultStyle===!0?Qpe.toString():n.defaultStyle,r.appendChild(t)}}let d=ome(t,n.mode),f=nme[d](t,i);if(d===`vega-lite`&&f.$schema){let e=NZ(f.$schema);L$(U$.vega,`^${e.version.slice(1)}`)||console.warn(`The compiled spec uses Vega ${e.version}, but current version is v${U$.vega}.`)}u.classList.add(`vega-embed`),a&&u.classList.add(`has-actions`),u.innerHTML=``;let p=u;if(a){let e=document.createElement(`div`);e.classList.add(ime),u.appendChild(e),p=e}let m=n.patch;if(m&&(f=m instanceof Function?m(f):VQ(f,m,!0,!1).newDocument),n.formatLocale&&z$.formatLocale(n.formatLocale),n.timeFormatLocale&&z$.timeFormatLocale(n.timeFormatLocale),n.expressionFunctions)for(let e in n.expressionFunctions){let t=n.expressionFunctions[e];`fn`in t?z$.expressionFunction(e,t.fn,t.visitor):t instanceof Function&&z$.expressionFunction(e,t)}let{ast:h}=n,g=z$.parse(f,d===`vega-lite`?{}:i,{ast:h}),v=new(n.viewClass||z$.View)(g,{loader:r,logLevel:c,renderer:s,...h?{expr:z$.expressionInterpreter??n.expr??EP}:{}});if(v.addSignalListener(`autosize`,(e,t)=>{let{type:n}=t;n==`fit-x`?(p.classList.add(`fit-x`),p.classList.remove(`fit-y`)):n==`fit-y`?(p.classList.remove(`fit-x`),p.classList.add(`fit-y`)):n==`fit`?p.classList.add(`fit-x`,`fit-y`):p.classList.remove(`fit-x`,`fit-y`)}),n.tooltip!==!1){let{loader:e,tooltip:t}=n,r=e&&!G$(e)?e?.baseURL:void 0,i=ame(t)?t:new wpe({baseURL:r,...t===!0?{}:t}).call;v.tooltip(i)}let{hover:y}=n;if(y===void 0&&(y=d===`vega`),y){let{hoverSet:e,updateSet:t}=typeof y==`boolean`?{}:y;v.hover(e,t)}n&&(n.width!=null&&v.width(n.width),n.height!=null&&v.height(n.height),n.padding!=null&&v.padding(n.padding)),await v.initialize(p,n.bind).runAsync();let b;if(a!==!1){let e=u;if(n.defaultStyle!==!1||n.forceActionsMenu){let t=document.createElement(`details`);t.title=o.CLICK_TO_VIEW_ACTIONS,u.append(t),e=t;let n=document.createElement(`summary`);n.innerHTML=rme,t.append(n),b=e=>{t.contains(e.target)||t.removeAttribute(`open`)},document.addEventListener(`click`,b)}let r=document.createElement(`div`);if(e.append(r),r.classList.add(`vega-actions`),a===!0||a.export!==!1){for(let e of[`svg`,`png`])if(a===!0||a.export===!0||a.export[e]){let t=o[`${e.toUpperCase()}_ACTION`],i=document.createElement(`a`),a=j(n.scaleFactor)?n.scaleFactor[e]:n.scaleFactor;i.text=t,i.href=`#`,i.target=`_blank`,i.download=`${l}.${e}`,i.addEventListener(`mousedown`,async function(t){t.preventDefault();let n=await v.toImageURL(e,a);this.href=n}),r.append(i)}}if(a===!0||a.source!==!1){let e=document.createElement(`a`);e.text=o.SOURCE_ACTION,e.href=`#`,e.addEventListener(`click`,function(e){W$(_(t),n.sourceHeader??``,n.sourceFooter??``,d),e.preventDefault()}),r.append(e)}if(d===`vega-lite`&&(a===!0||a.compiled!==!1)){let e=document.createElement(`a`);e.text=o.COMPILED_ACTION,e.href=`#`,e.addEventListener(`click`,function(e){W$(_(f),n.sourceHeader??``,n.sourceFooter??``,`vega`),e.preventDefault()}),r.append(e)}if(a===!0||a.editor!==!1){let e=n.editorUrl??`https://vega.github.io/editor/`,a=document.createElement(`a`);a.text=o.EDITOR_ACTION,a.href=`#`,a.addEventListener(`click`,function(n){Zpe(window,e,{config:i,mode:m?`vega`:d,renderer:s,spec:_(m?f:t)}),n.preventDefault()}),r.append(a)}}function x(){b&&document.removeEventListener(`click`,b),v.finalize()}return{view:v,spec:t,vgSpec:f,finalize:x,embedOptions:n}}var ume={actions:!1,renderer:`svg`,tooltip:!0};async function dme(e,t){let n=t.data;if(!n)return;let r=n.structure_order,i=(n.matrix[t.genotype]||n.matrix.all||[]).filter(e=>e.source!==e.target),a=t.source?i.map(e=>({...e,dim:e.source!==t.source||t.target!=null&&e.target!==t.target})):i.map(e=>({...e,dim:!1})),o={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.min(520,Math.max(360,e.clientWidth-24||520)),height:Math.min(520,Math.max(360,e.clientWidth-24||520)),data:{values:a},mark:{type:`rect`,stroke:`#ddd`,strokeWidth:.5,cursor:`pointer`},encoding:{x:{field:`target`,type:`ordinal`,title:`where it lit up`,sort:r,axis:{labelAngle:-50,labelFontSize:10}},y:{field:`source`,type:`ordinal`,title:`start`,sort:r,axis:{labelFontSize:10}},color:{field:`value`,type:`quantitative`,title:`lit up`,scale:{scheme:`blues`},legend:{orient:`right`,titleFontSize:11,labelFontSize:10}},opacity:{condition:{test:`datum.dim === true`,value:.18},value:1},stroke:{condition:{test:t.target==null?`false`:`datum.source === '${t.source}' && datum.target === '${t.target}'`,value:`#222`},value:`#ddd`},strokeWidth:{condition:{test:t.target==null?`false`:`datum.source === '${t.source}' && datum.target === '${t.target}'`,value:2},value:.5},tooltip:[{field:`source`,type:`nominal`,title:`start`},{field:`target`,type:`nominal`,title:`lit up`},{field:`value`,type:`quantitative`,title:`strength`,format:`.4f`},{field:`n`,type:`quantitative`,title:`experiments`}]},config:{view:{stroke:null},axis:{labelColor:`#555`,titleColor:`#555`,titleFontSize:11}}};e.innerHTML=``,(await q$(e,o,ume)).view.addEventListener(`click`,(e,t)=>{t?.datum&&t.datum.source&&t.datum.target&&l(t.datum.source,t.datum.target)})}var fme={actions:!1,renderer:`svg`,tooltip:!0};async function pme(e,t){let n=t.data;if(!n||!t.source){e.innerHTML=`<p class="meta-row">Pick a start region first.</p>`;return}let r=f(n,t.source,t.genotype).filter(e=>e.x!=null&&e.y!=null).map(e=>({id:e.id,x:e.x,y:e.y,volume:e.injection_volume,genotype:e.genotype===`Cre`?`Cre`:`ordinary (WT)`,selected:t.selectedExperimentId===e.id,dim:t.selectedExperimentId!=null&&t.selectedExperimentId!==e.id}));if(!r.length){e.innerHTML=`<p class="meta-row">No mapped injection locations for ${p(n,t.source)} under this filter.</p>`;return}let i={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.min(640,e.clientWidth-16||640),height:300,title:{text:`${r.length} dye experiments · ${p(n,t.source)}`,fontSize:12,color:`#555`,anchor:`start`},data:{values:r},mark:{type:`circle`,stroke:`#222`,strokeWidth:.8,cursor:`pointer`},encoding:{x:{field:`x`,type:`quantitative`,title:`Simplified map position (left-right, µm)`,scale:{zero:!1},axis:{labelFontSize:10,titleFontSize:11}},y:{field:`y`,type:`quantitative`,title:`Simplified map position (up-down, µm)`,scale:{zero:!1},axis:{labelFontSize:10,titleFontSize:11}},size:{field:`volume`,type:`quantitative`,title:`dye deposit`,scale:{range:[40,280]},legend:{orient:`right`,titleFontSize:11}},color:{field:`genotype`,type:`nominal`,scale:{domain:[`ordinary (WT)`,`Cre`],range:[`#333333`,`#1a4a8a`]},legend:{orient:`right`,title:`mice`,titleFontSize:11}},opacity:{condition:{test:`datum.dim === true`,value:.2},value:.85},strokeWidth:{condition:{test:`datum.selected === true`,value:2},value:.8},tooltip:[{field:`id`,type:`nominal`,title:`experiment`},{field:`genotype`,type:`nominal`,title:`mice`},{field:`volume`,type:`quantitative`,title:`deposit`,format:`.3f`}]},config:{view:{stroke:`#ccc`},axis:{labelColor:`#555`,titleColor:`#555`}}};e.innerHTML=``,(await q$(e,i,fme)).view.addEventListener(`click`,(e,t)=>{t?.datum?.id!=null&&d(t.datum.id)})}var mme={actions:!1,renderer:`svg`,tooltip:!0};async function hme(e,t){let n=t.data;if(!n||!t.source){e.innerHTML=`<p class="meta-row">Pick a start region first.</p>`;return}let r=t.genotype===`all`?`all`:t.genotype,i=(n.rankings[t.source]||{})[r]||[];if(t.selectedExperimentId){let e=n.experiments.find(e=>e.id===t.selectedExperimentId);e&&(i=(e.top_targets||[]).map(e=>({source:t.source,target:e.acronym,value:e.value,n:1})))}if(i=i.slice(0,12).map(e=>({...e,dim:t.target!=null&&t.target!==e.target,selected:t.target===e.target})),!i.length){e.innerHTML=`<p class="meta-row">No destination scores for this selection yet.</p>`;return}let a=Math.min(640,e.clientWidth-16||640),o=t.genotype===`Cre`?`#1a4a8a`:`#333333`,s=t.selectedExperimentId?`selected dye experiment ${t.selectedExperimentId}`:`average · ${h(t.genotype)}`,l={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:a,height:Math.max(220,i.length*22),title:{text:`Strongest destinations · ${s}`,fontSize:12,color:`#555`,anchor:`start`},data:{values:i},mark:{type:`bar`,cursor:`pointer`},encoding:{y:{field:`target`,type:`ordinal`,sort:`-x`,title:null,axis:{labelFontSize:11}},x:{field:`value`,type:`quantitative`,title:`how strongly destinations lit up`,axis:{labelFontSize:10,titleFontSize:11}},color:{value:o},opacity:{condition:{test:`datum.dim === true`,value:.25},value:1},stroke:{condition:{test:`datum.selected === true`,value:`#222`},value:null},strokeWidth:{condition:{test:`datum.selected === true`,value:1.5},value:0},tooltip:[{field:`target`,type:`nominal`,title:`destination`},{field:`value`,type:`quantitative`,title:`strength`,format:`.4f`},{field:`n`,type:`quantitative`,title:`experiments`}]},config:{view:{stroke:null},axis:{labelColor:`#555`,titleColor:`#555`}}};e.innerHTML=``,(await q$(e,l,mme)).view.addEventListener(`click`,(e,t)=>{t?.datum?.target&&c(t.datum.target)})}var gme={actions:!1,renderer:`svg`,tooltip:!0};async function _me(e,t){let n=Object.fromEntries((t.structures||[]).map(e=>[e.acronym,e.plain||e.acronym])),r=(t.matrix.all||[]).filter(e=>e.target===`CP`&&e.source!==`CP`).map(e=>({source:e.source,label:`${n[e.source]||e.source} (${e.source})`,value:e.value,n:e.n,highlight:e.source===`MOs`||e.source===`MOp`})).sort((e,t)=>t.value-e.value).slice(0,10),i={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(280,Math.min(520,(e.clientWidth||520)-8)),height:Math.max(240,r.length*28),data:{values:r},mark:{type:`bar`},encoding:{y:{field:`label`,type:`ordinal`,sort:`-x`,title:`where the dye started`,axis:{labelFontSize:11,titleFontSize:11,labelLimit:200}},x:{field:`value`,type:`quantitative`,title:`how strongly the action hub (CP) lit up`,axis:{labelFontSize:10,titleFontSize:11}},color:{condition:{test:`datum.highlight === true`,value:`#1a4a8a`},value:`#555`},tooltip:[{field:`label`,title:`start`},{field:`value`,title:`strength`,format:`.3f`},{field:`n`,title:`experiments`}]},config:{view:{stroke:null},axis:{labelColor:`#555`,titleColor:`#555`}}};e.innerHTML=``,await q$(e,i,gme)}var vme={actions:!1,renderer:`svg`,tooltip:!0},Y$=[{a:`LGd`,b:`VISp`,label:`visual relay → primary visual`},{a:`MOs`,b:`CP`,label:`secondary motor → action hub`},{a:`TEa`,b:`CP`,label:`temporal association → action hub`},{a:`VISpm`,b:`RSP`,label:`posteromedial visual → retrosplenial`}];function X$(e,t,n){return e.find(e=>e.source===t&&e.target===n)}async function yme(e,t){let n=t.matrix.all||[],r=[];for(let e of Y$){let t=X$(n,e.a,e.b),i=X$(n,e.b,e.a);r.push({pair:e.label,pairOrder:Y$.indexOf(e),direction:`${e.a} → ${e.b}`,value:t?.value||0,n:t?.n||0,kind:`forward`}),r.push({pair:e.label,pairOrder:Y$.indexOf(e),direction:`${e.b} → ${e.a}`,value:i?.value||0,n:i?.n||0,kind:`reverse`})}let i={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(280,Math.min(520,(e.clientWidth||520)-8)),height:260,data:{values:r},mark:{type:`bar`},encoding:{y:{field:`pair`,type:`ordinal`,title:null,sort:{field:`pairOrder`,order:`ascending`},axis:{labelFontSize:11,labelLimit:220,labelPadding:4}},x:{field:`value`,type:`quantitative`,title:`average how strongly the destination lit up`,axis:{labelFontSize:10,titleFontSize:11}},color:{field:`kind`,type:`nominal`,scale:{domain:[`forward`,`reverse`],range:[`#1a4a8a`,`#999`]},legend:{title:null,labelFontSize:11,orient:`top`}},xOffset:{field:`kind`},tooltip:[{field:`direction`,title:`path`},{field:`value`,title:`strength`,format:`.3f`},{field:`n`,title:`experiments`}]},config:{view:{stroke:null},axis:{labelColor:`#555`,titleColor:`#555`},legend:{labelColor:`#555`}}};e.innerHTML=``,await q$(e,i,vme)}var bme={actions:!1,renderer:`svg`,tooltip:!0},Z$=[{s:`VISal`,t:`VISp`,note:`Cre much weaker`,label:`anterolateral visual → primary visual`},{s:`LP`,t:`VISp`,note:`Cre much weaker`,label:`lateral posterior → primary visual`},{s:`MOp`,t:`CP`,note:`Cre stronger`,label:`primary motor → action hub`},{s:`MOs`,t:`CP`,note:`Cre a bit weaker`,label:`secondary motor → action hub`},{s:`SSp-bfd`,t:`CP`,note:`Cre stronger`,label:`barrel touch → action hub`},{s:`LGd`,t:`VISp`,note:`similar`,label:`visual relay → primary visual`}];function Q$(e,t,n){return e.find(e=>e.source===t&&e.target===n)}async function xme(e,t){let n=t.matrix[`wild-type`]||[],r=t.matrix.Cre||[],i=[];for(let e of Z$){let t=Q$(n,e.s,e.t),a=Q$(r,e.s,e.t);if(!t||!a)continue;let o=e.label||`${e.s} → ${e.t}`;i.push({path:o,genotype:`ordinary (WT)`,value:t.value,note:e.note,order:Z$.indexOf(e)}),i.push({path:o,genotype:`Cre`,value:a.value,note:e.note,order:Z$.indexOf(e)})}let a={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(280,Math.min(520,(e.clientWidth||520)-8)),height:Math.max(220,i.length/2*36),data:{values:i},layer:[{mark:{type:`rule`,strokeWidth:1.5,color:`#bbb`},encoding:{y:{field:`path`,type:`ordinal`,sort:{field:`order`,order:`ascending`}},x:{field:`value`,type:`quantitative`,aggregate:`min`},x2:{field:`value`,aggregate:`max`}}},{mark:{type:`point`,filled:!0,size:80},encoding:{y:{field:`path`,type:`ordinal`,title:null,sort:{field:`order`,order:`ascending`},axis:{labelFontSize:11,labelLimit:220,labelPadding:4}},x:{field:`value`,type:`quantitative`,title:`average how strongly the destination lit up`,axis:{labelFontSize:10,titleFontSize:11}},color:{field:`genotype`,type:`nominal`,scale:{domain:[`ordinary (WT)`,`Cre`],range:[`#333`,`#1a4a8a`]},legend:{title:null,labelFontSize:11,orient:`top`}},tooltip:[{field:`path`,title:`path`},{field:`genotype`,title:`mice`},{field:`value`,title:`strength`,format:`.3f`},{field:`note`,title:`pattern`}]}}],config:{view:{stroke:null},axis:{labelColor:`#555`,titleColor:`#555`},legend:{labelColor:`#555`}}};e.innerHTML=``,await q$(e,a,bme)}var Sme=document.querySelector(`#app`);Sme.innerHTML=`
+</svg>`,ime=`chart-wrapper`;function ame(e){return typeof e==`function`}function W$(e,t,n,r){let i=`<html><head>${t}</head><body><pre><code class="json">`,a=`</code></pre>${n}</body></html>`,o=window.open(``);o.document.write(i+e+a),o.document.title=`${H$[r]} JSON Source`}function ome(e,t){if(e.$schema){let n=NZ(e.$schema);t&&t!==n.library&&console.warn(`The given visualization spec is written in ${H$[n.library]}, but mode argument sets ${H$[t]??t}.`);let r=n.library;return L$(U$[r],`^${n.version.slice(1)}`)||console.warn(`The input spec uses ${H$[r]} ${n.version}, but the current version of ${H$[r]} is v${U$[r]}.`),r}return`mark`in e||`encoding`in e||`layer`in e||`hconcat`in e||`vconcat`in e||`facet`in e||`repeat`in e?`vega-lite`:`marks`in e||`signals`in e||`scales`in e||`axes`in e?`vega`:t??`vega`}function G$(e){return!!(e&&`load`in e)}function K$(e){return G$(e)?e:z$.loader(e)}function sme(e){let t=e.usermeta?.embedOptions??{};return F(t.defaultStyle)&&(t.defaultStyle=!1),t}async function q$(e,t,n={}){let r,i;F(t)?(i=K$(n.loader),r=JSON.parse(await i.load(t))):r=t;let a=sme(r),o=a.loader;(!i||o)&&(i=K$(n.loader??o));let s=await J$(a,i),c=await J$(n,i),l={...R$(c,s),config:se(c.config??{},s.config??{})};return await lme(e,r,l,i)}async function J$(e,t){let n=F(e.config)?JSON.parse(await t.load(e.config)):e.config??{},r=F(e.patch)?JSON.parse(await t.load(e.patch)):e.patch;return{...e,...r?{patch:r}:{},...n?{config:n}:{}}}function cme(e){let t=e.getRootNode?e.getRootNode():document;return t instanceof ShadowRoot?{root:t,rootContainer:t}:{root:document,rootContainer:document.head??document.body}}async function lme(e,t,n={},r){let i=n.theme?se(jfe[n.theme],n.config??{}):n.config,a=We(n.actions)?n.actions:R$({},eme,n.actions??{}),o={...tme,...n.i18n},s=n.renderer??`canvas`,c=n.logLevel??z$.Warn,l=n.downloadFileName??`visualization`,u=typeof e==`string`?document.querySelector(e):e;if(!u)throw Error(`${e} does not exist`);if(n.defaultStyle!==!1){let e=`vega-embed-style`,{root:t,rootContainer:r}=cme(u);if(!t.getElementById(e)){let t=document.createElement(`style`);t.id=e,t.innerHTML=n.defaultStyle===void 0||n.defaultStyle===!0?Qpe.toString():n.defaultStyle,r.appendChild(t)}}let d=ome(t,n.mode),f=nme[d](t,i);if(d===`vega-lite`&&f.$schema){let e=NZ(f.$schema);L$(U$.vega,`^${e.version.slice(1)}`)||console.warn(`The compiled spec uses Vega ${e.version}, but current version is v${U$.vega}.`)}u.classList.add(`vega-embed`),a&&u.classList.add(`has-actions`),u.innerHTML=``;let p=u;if(a){let e=document.createElement(`div`);e.classList.add(ime),u.appendChild(e),p=e}let m=n.patch;if(m&&(f=m instanceof Function?m(f):VQ(f,m,!0,!1).newDocument),n.formatLocale&&z$.formatLocale(n.formatLocale),n.timeFormatLocale&&z$.timeFormatLocale(n.timeFormatLocale),n.expressionFunctions)for(let e in n.expressionFunctions){let t=n.expressionFunctions[e];`fn`in t?z$.expressionFunction(e,t.fn,t.visitor):t instanceof Function&&z$.expressionFunction(e,t)}let{ast:h}=n,g=z$.parse(f,d===`vega-lite`?{}:i,{ast:h}),v=new(n.viewClass||z$.View)(g,{loader:r,logLevel:c,renderer:s,...h?{expr:z$.expressionInterpreter??n.expr??EP}:{}});if(v.addSignalListener(`autosize`,(e,t)=>{let{type:n}=t;n==`fit-x`?(p.classList.add(`fit-x`),p.classList.remove(`fit-y`)):n==`fit-y`?(p.classList.remove(`fit-x`),p.classList.add(`fit-y`)):n==`fit`?p.classList.add(`fit-x`,`fit-y`):p.classList.remove(`fit-x`,`fit-y`)}),n.tooltip!==!1){let{loader:e,tooltip:t}=n,r=e&&!G$(e)?e?.baseURL:void 0,i=ame(t)?t:new wpe({baseURL:r,...t===!0?{}:t}).call;v.tooltip(i)}let{hover:y}=n;if(y===void 0&&(y=d===`vega`),y){let{hoverSet:e,updateSet:t}=typeof y==`boolean`?{}:y;v.hover(e,t)}n&&(n.width!=null&&v.width(n.width),n.height!=null&&v.height(n.height),n.padding!=null&&v.padding(n.padding)),await v.initialize(p,n.bind).runAsync();let b;if(a!==!1){let e=u;if(n.defaultStyle!==!1||n.forceActionsMenu){let t=document.createElement(`details`);t.title=o.CLICK_TO_VIEW_ACTIONS,u.append(t),e=t;let n=document.createElement(`summary`);n.innerHTML=rme,t.append(n),b=e=>{t.contains(e.target)||t.removeAttribute(`open`)},document.addEventListener(`click`,b)}let r=document.createElement(`div`);if(e.append(r),r.classList.add(`vega-actions`),a===!0||a.export!==!1){for(let e of[`svg`,`png`])if(a===!0||a.export===!0||a.export[e]){let t=o[`${e.toUpperCase()}_ACTION`],i=document.createElement(`a`),a=j(n.scaleFactor)?n.scaleFactor[e]:n.scaleFactor;i.text=t,i.href=`#`,i.target=`_blank`,i.download=`${l}.${e}`,i.addEventListener(`mousedown`,async function(t){t.preventDefault();let n=await v.toImageURL(e,a);this.href=n}),r.append(i)}}if(a===!0||a.source!==!1){let e=document.createElement(`a`);e.text=o.SOURCE_ACTION,e.href=`#`,e.addEventListener(`click`,function(e){W$(_(t),n.sourceHeader??``,n.sourceFooter??``,d),e.preventDefault()}),r.append(e)}if(d===`vega-lite`&&(a===!0||a.compiled!==!1)){let e=document.createElement(`a`);e.text=o.COMPILED_ACTION,e.href=`#`,e.addEventListener(`click`,function(e){W$(_(f),n.sourceHeader??``,n.sourceFooter??``,`vega`),e.preventDefault()}),r.append(e)}if(a===!0||a.editor!==!1){let e=n.editorUrl??`https://vega.github.io/editor/`,a=document.createElement(`a`);a.text=o.EDITOR_ACTION,a.href=`#`,a.addEventListener(`click`,function(n){Zpe(window,e,{config:i,mode:m?`vega`:d,renderer:s,spec:_(m?f:t)}),n.preventDefault()}),r.append(a)}}function x(){b&&document.removeEventListener(`click`,b),v.finalize()}return{view:v,spec:t,vgSpec:f,finalize:x,embedOptions:n}}var ume={actions:!1,renderer:`svg`,tooltip:!0};async function dme(e,t){let n=t.data;if(!n)return;let r=n.structure_order,i=(n.matrix[t.genotype]||n.matrix.all||[]).filter(e=>e.source!==e.target),a=t.source?i.map(e=>({...e,dim:e.source!==t.source||t.target!=null&&e.target!==t.target})):i.map(e=>({...e,dim:!1})),o={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.min(480,Math.max(320,e.clientWidth-16||480)),height:Math.min(480,Math.max(320,e.clientWidth-16||480)),data:{values:a},mark:{type:`rect`,stroke:`#ccc`,strokeWidth:.4,cursor:`pointer`},encoding:{x:{field:`target`,type:`ordinal`,title:`destination`,sort:r,axis:{labelAngle:-50,labelFontSize:10}},y:{field:`source`,type:`ordinal`,title:`start`,sort:r,axis:{labelFontSize:10}},color:{field:`value`,type:`quantitative`,title:`strength`,scale:{scheme:`blues`},legend:{orient:`right`}},opacity:{condition:{test:`datum.dim === true`,value:.2},value:1},tooltip:[{field:`source`,type:`nominal`,title:`start`},{field:`target`,type:`nominal`,title:`destination`},{field:`value`,type:`quantitative`,title:`strength`,format:`.4f`},{field:`n`,type:`quantitative`,title:`experiments`}]}};e.innerHTML=``,(await q$(e,o,ume)).view.addEventListener(`click`,(e,t)=>{t?.datum&&t.datum.source&&t.datum.target&&l(t.datum.source,t.datum.target)})}var fme={actions:!1,renderer:`svg`,tooltip:!0};async function pme(e,t){let n=t.data;if(!n||!t.source){e.innerHTML=`<p class="meta-row">Pick a start region first.</p>`;return}let r=f(n,t.source,t.genotype).filter(e=>e.x!=null&&e.y!=null).map(e=>({id:e.id,x:e.x,y:e.y,volume:e.injection_volume,genotype:e.genotype===`Cre`?`Cre`:`wild type`,selected:t.selectedExperimentId===e.id,dim:t.selectedExperimentId!=null&&t.selectedExperimentId!==e.id}));if(!r.length){e.innerHTML=`<p class="meta-row">No mapped injection locations for ${p(n,t.source)} under this filter.</p>`;return}let i={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(260,Math.min(480,e.clientWidth-8||480)),height:280,title:{text:`${r.length} experiments · ${p(n,t.source)}`,fontSize:12,anchor:`start`},data:{values:r},mark:{type:`circle`,opacity:.8,cursor:`pointer`},encoding:{x:{field:`x`,type:`quantitative`,title:`map x (µm)`,scale:{zero:!1}},y:{field:`y`,type:`quantitative`,title:`map y (µm)`,scale:{zero:!1}},size:{field:`volume`,type:`quantitative`,title:`injection volume`,scale:{range:[40,280]}},color:{field:`genotype`,type:`nominal`,scale:{domain:[`wild type`,`Cre`],range:[`#4c78a8`,`#f58518`]},legend:{title:null}},opacity:{condition:{test:`datum.dim === true`,value:.2},value:.85},tooltip:[{field:`id`,type:`nominal`,title:`experiment`},{field:`genotype`,type:`nominal`,title:`mice`},{field:`volume`,type:`quantitative`,title:`volume`,format:`.3f`}]}};e.innerHTML=``,(await q$(e,i,fme)).view.addEventListener(`click`,(e,t)=>{t?.datum?.id!=null&&d(t.datum.id)})}var mme={actions:!1,renderer:`svg`,tooltip:!0};async function hme(e,t){let n=t.data;if(!n||!t.source){e.innerHTML=`<p class="meta-row">Pick a start region first.</p>`;return}let r=t.genotype===`all`?`all`:t.genotype,i=(n.rankings[t.source]||{})[r]||[];if(t.selectedExperimentId){let e=n.experiments.find(e=>e.id===t.selectedExperimentId);e&&(i=(e.top_targets||[]).map(e=>({source:t.source,target:e.acronym,value:e.value,n:1})))}if(i=i.slice(0,12).map(e=>({...e,dim:t.target!=null&&t.target!==e.target,selected:t.target===e.target})),!i.length){e.innerHTML=`<p class="meta-row">No destination scores for this selection yet.</p>`;return}let a=Math.max(260,Math.min(480,e.clientWidth-8||480)),o=t.selectedExperimentId?`experiment ${t.selectedExperimentId}`:`average · ${h(t.genotype)}`,s={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:a,height:Math.max(200,i.length*22),title:{text:`${t.source} destinations · ${o}`,fontSize:12,anchor:`start`},data:{values:i},mark:{type:`bar`,cursor:`pointer`},encoding:{y:{field:`target`,type:`ordinal`,sort:`-x`,title:null},x:{field:`value`,type:`quantitative`,title:`avg normalized projection volume`},color:{value:`#4c78a8`},opacity:{condition:{test:`datum.dim === true`,value:.25},value:1},tooltip:[{field:`target`,type:`nominal`,title:`destination`},{field:`value`,type:`quantitative`,title:`strength`,format:`.4f`},{field:`n`,type:`quantitative`,title:`experiments`}]}};e.innerHTML=``,(await q$(e,s,mme)).view.addEventListener(`click`,(e,t)=>{t?.datum?.target&&c(t.datum.target)})}var gme={actions:!1,renderer:`svg`,tooltip:!0};async function _me(e,t){let n=Object.fromEntries((t.structures||[]).map(e=>[e.acronym,e.plain||e.acronym])),r=(t.matrix.all||[]).filter(e=>e.target===`CP`&&e.source!==`CP`).map(e=>({source:e.source,label:`${n[e.source]||e.source} (${e.source})`,value:e.value,n:e.n,highlight:e.source===`MOs`||e.source===`MOp`})).sort((e,t)=>t.value-e.value).slice(0,10),i=r[0],a={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(260,Math.min(480,(e.clientWidth||480)-8)),height:Math.max(220,r.length*26),data:{values:r},layer:[{mark:{type:`bar`},encoding:{y:{field:`label`,type:`ordinal`,sort:`-x`,title:`injection start`,axis:{labelLimit:180}},x:{field:`value`,type:`quantitative`,title:`avg normalized projection volume into CP`},color:{condition:{test:`datum.highlight === true`,value:`#4c78a8`},value:`#9ecae1`},tooltip:[{field:`label`,title:`start`},{field:`value`,title:`strength`,format:`.3f`},{field:`n`,title:`experiments`}]}},{data:{values:i?[{label:i.label,x:i.value,note:`motor cortex high`}]:[]},mark:{type:`text`,align:`left`,dx:6,fontSize:11},encoding:{y:{field:`label`,type:`ordinal`},x:{field:`x`,type:`quantitative`},text:{field:`note`}}}]};e.innerHTML=``,await q$(e,a,gme)}var vme={actions:!1,renderer:`svg`,tooltip:!0},Y$=[{a:`LGd`,b:`VISp`,label:`LGd → VISp`},{a:`MOs`,b:`CP`,label:`MOs → CP`},{a:`TEa`,b:`CP`,label:`TEa → CP`},{a:`VISpm`,b:`RSP`,label:`VISpm → RSP`}];function X$(e,t,n){return e.find(e=>e.source===t&&e.target===n)}async function yme(e,t){let n=t.matrix.all||[],r=[];for(let e of Y$){let t=X$(n,e.a,e.b),i=X$(n,e.b,e.a);r.push({pair:e.label,pairOrder:Y$.indexOf(e),direction:`${e.a} → ${e.b}`,value:t?.value||0,n:t?.n||0,kind:`forward`}),r.push({pair:e.label,pairOrder:Y$.indexOf(e),direction:`${e.b} → ${e.a}`,value:i?.value||0,n:i?.n||0,kind:`reverse`})}let i=r.find(e=>e.pair===`LGd → VISp`&&e.kind===`forward`),a={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(260,Math.min(480,(e.clientWidth||480)-8)),height:220,data:{values:r},layer:[{mark:{type:`bar`},encoding:{y:{field:`pair`,type:`ordinal`,title:null,sort:{field:`pairOrder`,order:`ascending`}},x:{field:`value`,type:`quantitative`,title:`avg normalized projection volume`},color:{field:`kind`,type:`nominal`,scale:{domain:[`forward`,`reverse`],range:[`#4c78a8`,`#bab0ac`]},legend:{title:null}},xOffset:{field:`kind`},tooltip:[{field:`direction`,title:`path`},{field:`value`,title:`strength`,format:`.3f`},{field:`n`,title:`experiments`}]}},{data:{values:[{pair:`LGd → VISp`,x:(i?.value||5)*.55,label:`forward ~27× reverse`}]},mark:{type:`text`,align:`left`,dx:4,fontSize:11},encoding:{y:{field:`pair`,type:`ordinal`},x:{field:`x`,type:`quantitative`},text:{field:`label`}}}]};e.innerHTML=``,await q$(e,a,vme)}var bme={actions:!1,renderer:`svg`,tooltip:!0},Z$=[{s:`VISal`,t:`VISp`,note:`Cre weaker`,label:`VISal → VISp`},{s:`LP`,t:`VISp`,note:`Cre weaker`,label:`LP → VISp`},{s:`MOp`,t:`CP`,note:`Cre stronger`,label:`MOp → CP`},{s:`MOs`,t:`CP`,note:`Cre a bit weaker`,label:`MOs → CP`},{s:`SSp-bfd`,t:`CP`,note:`Cre stronger`,label:`SSp-bfd → CP`},{s:`LGd`,t:`VISp`,note:`similar`,label:`LGd → VISp`}];function Q$(e,t,n){return e.find(e=>e.source===t&&e.target===n)}async function xme(e,t){let n=t.matrix[`wild-type`]||[],r=t.matrix.Cre||[],i=[];for(let e of Z$){let t=Q$(n,e.s,e.t),a=Q$(r,e.s,e.t);t&&a&&(i.push({path:e.label,genotype:`wild type`,value:t.value,note:e.note,order:Z$.indexOf(e)}),i.push({path:e.label,genotype:`Cre`,value:a.value,note:e.note,order:Z$.indexOf(e)}))}let a={$schema:`https://vega.github.io/schema/vega-lite/v5.json`,width:Math.max(260,Math.min(480,(e.clientWidth||480)-8)),height:Math.max(200,i.length/2*34),data:{values:i},layer:[{mark:{type:`rule`,strokeWidth:1.5},encoding:{y:{field:`path`,type:`ordinal`,sort:{field:`order`,order:`ascending`}},x:{field:`value`,type:`quantitative`,aggregate:`min`},x2:{field:`value`,aggregate:`max`},color:{value:`#bbb`}}},{mark:{type:`point`,filled:!0,size:70},encoding:{y:{field:`path`,type:`ordinal`,title:null,sort:{field:`order`,order:`ascending`}},x:{field:`value`,type:`quantitative`,title:`avg normalized projection volume`},color:{field:`genotype`,type:`nominal`,scale:{domain:[`wild type`,`Cre`],range:[`#4c78a8`,`#f58518`]},legend:{title:null}},tooltip:[{field:`path`,title:`path`},{field:`genotype`,title:`mice`},{field:`value`,title:`strength`,format:`.3f`},{field:`note`,title:`pattern`}]}},{data:{values:[{path:`VISal → VISp`,x:.2,label:`drops in Cre`},{path:`MOp → CP`,x:8,label:`rises in Cre`}]},mark:{type:`text`,align:`left`,dx:4,fontSize:11},encoding:{y:{field:`path`,type:`ordinal`},x:{field:`x`,type:`quantitative`},text:{field:`label`}}}]};e.innerHTML=``,await q$(e,a,bme)}var Sme=document.querySelector(`#app`);Sme.innerHTML=`
   <div class="status-banner" id="status">Loading connectivity.json…</div>
   <article id="article" hidden>
-    <header class="page-head">
-      <p class="meta">CS 448B · Allen Mouse Brain Connectivity Atlas</p>
-      <h1>What happens between seeing something and doing something about it?</h1>
-      <p class="byline">Manasvini Kothari</p>
-    </header>
+    <p class="meta">CS 448B final · Allen Mouse Brain Connectivity Atlas</p>
+    <h1>Following dye injections from vision toward movement in the mouse brain</h1>
+    <p class="byline">Manasvini Kothari</p>
 
-    <section class="prose" id="open">
+    <section id="open">
       <p>
-        We usually meet brains as pretty pictures or as a number so big it stops
-        meaning anything. Billions of neurons. I wanted something closer to a
-        road map: if activity starts in one place, where can it go next?
+        Most of the time I see brain diagrams as anatomy pictures, or as a claim
+        that there are billions of neurons. I wanted a more concrete question for
+        this project: if activity starts with seeing something, what regions
+        could it pass through on the way toward doing something about it?
       </p>
       <p>
-        Mouse brains have been mapped more carefully than almost any other.
-        Researchers put fluorescent dye into hundreds of spots, waited, then
-        photographed where the dye traveled. Think of dropping a tracker into
-        one neighborhood of a city and seeing which other neighborhoods it shows
-        up in. Mice are used because their brain plan is close enough to ours to
-        learn from, and you cannot run these dye experiments in people.
-      </p>
-      <p>
-        I am not a neuroscientist. I pulled a public slice of that atlas and
-        followed one rough path: from vision in, toward action out. The charts
-        below are the evidence.
+        The Allen Mouse Brain Connectivity Atlas has fluorescent dye experiments
+        that help with that. Researchers inject dye into one region, wait, then
+        measure how much dye shows up elsewhere. Mice are used because their
+        overall brain layout is close enough to ours to study, and these
+        injections cannot be done in people. I am not a neuroscientist. I pulled
+        a public sample of the atlas and looked at a few specific paths.
       </p>
     </section>
 
-    <section class="section-block" id="methods">
-      <h2 class="section-title">How we know where the dye went</h2>
+    <section id="methods">
+      <h2>Where the data comes from</h2>
+      <p>
+        Each experiment roughly does this:
+      </p>
       <ol class="steps">
-        <li><strong>Inject</strong> fluorescent dye into one starting region.</li>
-        <li><strong>Wait</strong> while the dye travels along outgoing axons.</li>
-        <li><strong>Slice</strong> the brain into thin sheets.</li>
-        <li><strong>Photograph</strong> where the dye glows.</li>
-        <li><strong>Line up</strong> every photo on a shared map and measure the glow in each region.</li>
+        <li>Inject fluorescent dye into one starting region.</li>
+        <li>Wait while the dye travels along outgoing axons.</li>
+        <li>Slice the brain into thin sheets.</li>
+        <li>Photograph where the dye glows.</li>
+        <li>Align the photos to a shared atlas and measure glow per region.</li>
       </ol>
-      <div class="prose">
-        <p>
-          The number I plot is how strongly a destination lit up relative to how
-          much dye was at the start. My sample is small on purpose: 20 regions and
-          262 experiments (160 ordinary mice, 102 genetically tagged ones).
-        </p>
-      </div>
+      <p>
+        The value I plot is how strongly a destination lit up relative to how
+        much dye was at the injection site. I picked these 20 regions because
+        they sit on a rough path from visual areas toward motor and striatal
+        areas, and because they had enough experiments to average. The sample
+        has 262 experiments (160 wild type, 102 Cre).
+      </p>
     </section>
 
-    <section class="section-block chapter" id="ch-see" data-chapter="see">
-      <h2 class="section-title">Chapter 1 · Seeing comes in through a one-way door</h2>
-      <div class="prose">
-        <p>
-          Start at the eyes. Before a picture reaches the cortex, it usually
-          passes through a visual relay in the thalamus called the dorsal lateral
-          geniculate (<code>LGd</code>). From there the dye jumps strongly into
-          primary visual cortex (<code>VISp</code>). The reverse path, from VISp
-          back into LGd, is faint. In this sample the forward average is about
-          5.2 and the reverse is about 0.19, roughly twenty-seven times weaker.
-        </p>
-        <p>
-          In plain words: the signal from the eyes is pushed forward. It is not
-          a balanced two-way street.
-        </p>
-      </div>
+    <section id="ch-see">
+      <h2>Visual thalamus and visual cortex</h2>
+      <p>
+        Before visual information reaches cortex, it usually passes through the
+        dorsal lateral geniculate (<code>LGd</code>), a visual relay in the
+        thalamus. From LGd the dye goes strongly into primary visual cortex
+        (<code>VISp</code>). The average forward value is about 5.18 (n = 12). The
+        reverse path, VISp back to LGd, averages about 0.19 (n = 27). That is
+        roughly 27× weaker.
+      </p>
+      <p>
+        I do not know how much of that gap is biology versus how the dye moves.
+        Still, in this sample the forward path is clearly stronger.
+      </p>
       <div class="figure">
-        <h3 class="figure-title">Visual relay into cortex, and the way back</h3>
-        <p class="note">
-          Blue is the forward direction named first in each pair. Gray is the
-          reverse. The top pair is the visual relay story.
-        </p>
-        <p class="callout">
-          Top row: the tall blue bar is visual relay → primary visual
-          (LGd → VISp). The tiny gray bar next to it is the way back. Seeing
-          rides a one-way door into cortex.
-        </p>
         <div class="chart" id="direction-chart"></div>
+        <p class="caption">
+          Figure 1. Forward vs reverse average projection strength for a few
+          region pairs. The top pair is LGd → VISp (blue) against VISp → LGd
+          (gray).
+        </p>
         <p class="try">
-          Try it: click the LGd → VISp cell in the matrix at the bottom, then
-          find VISp → LGd in the same grid.
+          Hover a bar for the exact value. In the matrix below, click LGd → VISp,
+          then find VISp → LGd.
         </p>
       </div>
     </section>
 
-    <section class="section-block chapter" id="ch-act" data-chapter="act">
-      <h2 class="section-title">Chapter 2 · Many roads lead to one action hub</h2>
-      <div class="prose">
-        <p>
-          After vision is in cortex, the brain still has to turn sensation into
-          something you might do. In this sample, a lot of dye from cortex lands
-          in the caudoputamen (<code>CP</code>), part of the striatum. The
-          striatum helps pick and start movements and form habits. It is also
-          the region that goes wrong in Parkinson's and Huntington's disease. I
-          am not claiming these dye maps diagnose those illnesses. I only mean
-          that CP is a place many systems report to when the body needs to act.
-        </p>
-        <p>
-          The heaviest flows here come from motor cortex. Secondary motor
-          (<code>MOs</code>) into CP averages about 8.1. Primary motor
-          (<code>MOp</code>) into CP is about 7.7. Other cortical starts feed CP
-          too. Lots of the brain reports to a place that helps decide what to do
-          next.
-        </p>
-      </div>
+    <section id="ch-act">
+      <h2>What sends input to the caudoputamen</h2>
+      <p>
+        After vision is in cortex, the brain still has to connect sensation to
+        possible actions. In this sample a lot of dye from cortex lands in the
+        caudoputamen (<code>CP</code>), part of the striatum. The striatum is
+        involved in selecting and starting movements and in habit learning. It
+        is also the region affected in Parkinson's and Huntington's disease. I
+        am not saying these dye maps explain those diseases. I only mean CP is a
+        place many cortical starts report to in this dataset.
+      </p>
+      <p>
+        The strongest averages into CP here are from secondary motor cortex
+        (<code>MOs</code>, about 8.09, n = 16) and primary motor cortex
+        (<code>MOp</code>, about 7.67, n = 13). Several other starts also send a
+        lot of dye there.
+      </p>
       <div class="figure">
-        <h3 class="figure-title">Who lights up the action hub (CP)?</h3>
-        <p class="note">Blue bars are the two motor starts. Gray bars are other starts that still dump a lot of dye into CP.</p>
-        <p class="callout">
-          The two tallest bars are motor cortex into CP. Many roads, one busy
-          hub.
-        </p>
         <div class="chart" id="hub-chart"></div>
+        <p class="caption">
+          Figure 2. Top starts that light up CP in this sample. Blue bars are
+          MOs and MOp. The dashed label marks the motor pair.
+        </p>
         <p class="try">
-          Try it below: set start to Primary motor (MOp). Where does it send the
-          most?
+          In Explore the data, set the start to Primary motor (MOp) and check
+          whether CP is still near the top of the ranking.
         </p>
       </div>
     </section>
 
-    <section class="section-block chapter" id="ch-cells" data-chapter="cells">
-      <h2 class="section-title">Chapter 3 · Same neighborhood, different riders</h2>
-      <div class="prose">
-        <p>
-          A brain region is not one wire. It is a neighborhood of cell types.
-          Ordinary lab mice (<code>WT</code>) take up dye in a broad mix of cells
-          at the injection spot. Cre mice are engineered so only one kind of
-          cell takes the dye. Same starting neighborhood, different riders.
-        </p>
-        <p>
-          The routes can change. Dye from anterolateral visual cortex
-          (<code>VISal</code>) into VISp is strong in ordinary mice and much
-          weaker in Cre. Primary motor into CP goes the other way in this sample:
-          stronger under Cre. So a region is not a single road. It is many cell
-          types taking different roads.
-        </p>
-      </div>
+    <section id="ch-cells">
+      <h2>Wild type vs Cre mice</h2>
+      <p>
+        A region name covers many cell types. Wild type mice take up dye in a
+        broad mix of cells at the injection site. Cre mice are engineered so
+        only certain cell types take the dye. Same start region, different
+        labeled cells.
+      </p>
+      <p>
+        I was surprised that some averages move a lot under that split. Dye from
+        anterolateral visual cortex (<code>VISal</code>) into VISp is strong in
+        wild type and much weaker in Cre. Primary motor into CP goes the other
+        way in this sample: higher under Cre. I do not have a cell-type
+        explanation ready. The chart is mainly a warning that a region average
+        is not one wire.
+      </p>
       <div class="figure">
-        <h3 class="figure-title">Same path, ordinary mice vs Cre</h3>
-        <p class="note">
-          Each line links the ordinary-mouse average (dark) to the Cre average
-          (blue) for one start → destination pair.
-        </p>
-        <p class="callout">
-          Some lines tilt hard toward ordinary mice. A few tilt toward Cre. Same
-          neighborhood, different riders.
-        </p>
         <div class="chart" id="geno-chart"></div>
+        <p class="caption">
+          Figure 3. Same start → destination pairs under wild type (dark) vs Cre
+          (blue). Lines connect the two averages.
+        </p>
         <p class="try">
-          Try it: lock start to Anterolateral visual (VISal), then toggle mice
-          between ordinary (WT) and Cre and watch the ranking move.
+          Lock start to Anterolateral visual (VISal), then switch mice between
+          wild type and Cre and watch the ranking.
         </p>
       </div>
     </section>
 
-    <section class="section-block" id="explore">
-      <h2 class="section-title">Your turn</h2>
-      <div class="prose">
-        <p id="bridge-copy">
-          The three charts below share one selection. Pick a start region, and
-          optionally a destination or a single dye run.
-        </p>
-        <p>
-          Prompts to try: Primary motor (MOp), where does it send the most?
-          Primary visual (VISp), who lights up besides other visual areas?
-          Secondary motor (MOs), how hard does CP dominate?
-        </p>
-      </div>
+    <section id="explore">
+      <h2>Explore the data</h2>
+      <p id="bridge-copy">
+        The three views below share one selection. Pick a start region, and
+        optionally a destination or a single experiment.
+      </p>
+      <p>
+        Things to try: Primary motor (MOp), where does it send the most?
+        Primary visual (VISp), which destinations light up besides other visual
+        areas? Secondary motor (MOs), how dominant is CP?
+      </p>
 
+      <h3>Start × destination matrix</h3>
+      <p class="note">
+        Rows are starts. Columns are destinations. Click a cell to lock both
+        ends. Plain names are in the start menu; short codes are atlas
+        nicknames.
+      </p>
+      <div class="controls" id="matrix-controls"></div>
       <div class="figure">
-        <h3 class="figure-title">Start × where it lit up</h3>
-        <p class="note">
-          Rows = start. Columns = destinations. Click a cell to lock both ends.
-          Plain names are in the start menu; short codes are atlas nicknames.
-        </p>
-        <div class="controls" id="matrix-controls"></div>
         <div class="chart" id="matrix-chart"></div>
+        <p class="caption">Figure 4. Average projection strength by start and destination.</p>
         <div class="meta-row" id="matrix-meta"></div>
       </div>
 
+      <h3>Injection locations</h3>
+      <p class="note">
+        One point per experiment at the locked start. Bigger marks mean a larger
+        dye deposit. Click a point to drive the ranking from that run alone.
+      </p>
       <div class="figure">
-        <h3 class="figure-title">Those dye runs on a simplified map</h3>
-        <p class="note">
-          One point per experiment at the locked start. Bigger marks mean a
-          larger dye deposit. Click a point to drive the ranking from that run
-          alone.
-        </p>
         <div class="chart" id="inj-chart"></div>
+        <p class="caption">Figure 5. Simplified map of injection sites for the selected start.</p>
         <div class="meta-row" id="inj-meta"></div>
       </div>
 
+      <h3>Strongest destinations</h3>
+      <p class="note">Click a bar to mark that destination back in the matrix.</p>
       <div class="figure">
-        <h3 class="figure-title">Strongest destinations</h3>
-        <p class="note">Click a bar to mark that destination back in the matrix.</p>
         <div class="chart" id="rank-chart"></div>
+        <p class="caption">Figure 6. Ranking of destinations for the current selection.</p>
         <div class="meta-row" id="rank-meta"></div>
       </div>
     </section>
 
-    <section class="prose" id="end">
-      <h2 class="section-title">What this journey can and cannot say</h2>
+    <section id="end">
+      <h2>Limitations</h2>
       <p>
-        Followed from seeing toward doing, the dye story in this sample is
-        uneven on purpose. Vision enters cortex through a strong one-way door.
-        Many cortical roads report to an action hub in the striatum. And which
-        cells carry the dye changes which roads look important.
+        This is mouse data on 20 regions. Dye strength is not the same thing as
+        the strength of an electrical signal. Cre lines label different cell
+        classes, and I did not dig into which Cre driver is which. I also cannot
+        tell you how a human decides to reach for a cup from these averages.
       </p>
       <p>
-        This cannot tell you how a human decides to reach for a cup. It is mouse
-        data, a cropped region list, and dye strength is not the same thing as
-        the strength of an electrical signal. Still, as an outsider looking for
-        a road map, this is the clearest public path I found from a flash of
-        light toward a place that helps start a movement.
+        What the sample does show, for me, is a few concrete numbers on a path
+        from visual thalamus toward motor cortex and the caudoputamen.
       </p>
     </section>
 
@@ -424,11 +401,10 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
         ${e.data.structure_order.map(t=>{let n=e.data.structures.find(e=>e.acronym===t),r=n?`${n.plain} (${t})`:t;return`<option value="${t}" ${t===e.source?`selected`:``}>${r}</option>`}).join(``)}
       </select>
     </label>
-    <label>mice</label>
-    <button type="button" data-geno="all" class="${e.genotype===`all`?`active`:``}">all</button>
-    <button type="button" data-geno="wild-type" class="${e.genotype===`wild-type`?`active`:``}">ordinary (WT)</button>
-    <button type="button" data-geno="Cre" class="${e.genotype===`Cre`?`active`:``}">Cre</button>
-  `,t.querySelector(`#source-select`).addEventListener(`change`,e=>{s(e.target.value)}),t.querySelectorAll(`button[data-geno]`).forEach(e=>{e.addEventListener(`click`,()=>u(e.dataset.geno))})}function Eme(e){let t=e.source,n=e.data.experiment_counts?.[t]||{},r=e.target==null?`${t} (destination unlocked)`:`${t} → ${e.target}`;document.querySelector(`#matrix-meta`).textContent=`selection: ${r}`,document.querySelector(`#inj-meta`).textContent=`${p(e.data,t)} · ordinary ${n[`wild-type`]||0}, Cre ${n.Cre||0}`,document.querySelector(`#rank-meta`).textContent=e.selectedExperimentId?`from dye run ${e.selectedExperimentId}`:`average for ${t} · ${h(e.genotype)}`,document.querySelector(`#bridge-copy`).innerHTML=`
+    <label><input type="radio" name="geno" value="all" ${e.genotype===`all`?`checked`:``}> all mice</label>
+    <label><input type="radio" name="geno" value="wild-type" ${e.genotype===`wild-type`?`checked`:``}> wild type</label>
+    <label><input type="radio" name="geno" value="Cre" ${e.genotype===`Cre`?`checked`:``}> Cre</label>
+  `,t.querySelector(`#source-select`).addEventListener(`change`,e=>{s(e.target.value)}),t.querySelectorAll(`input[name="geno"]`).forEach(e=>{e.addEventListener(`change`,()=>{e.checked&&u(e.value)})})}function Eme(e){let t=e.source,n=e.data.experiment_counts?.[t]||{},r=e.target==null?`${t} (destination unlocked)`:`${t} → ${e.target}`;document.querySelector(`#matrix-meta`).textContent=`selection: ${r}`,document.querySelector(`#inj-meta`).textContent=`${p(e.data,t)} · WT ${n[`wild-type`]||0}, Cre ${n.Cre||0}`,document.querySelector(`#rank-meta`).textContent=e.selectedExperimentId?`from experiment ${e.selectedExperimentId}`:`average for ${t} · ${h(e.genotype)}`,document.querySelector(`#bridge-copy`).innerHTML=`
     Right now the start is
     <strong>${p(e.data,t)}</strong>
     among <strong>${m(e.genotype)}</strong>.
