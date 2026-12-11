@@ -1,0 +1,298 @@
+{
+  "citation": "Oh SW, et al. A mesoscale connectome of the mouse brain. Nature 508, 207-214 (2014). Allen Institute for Brain Science. Allen Mouse Brain Connectivity Atlas. Available from https://connectivity.brain-map.org/.",
+  "source": "Allen Mouse Brain Connectivity Atlas \u00b7 ProjectionStructureUnionize",
+  "metric": "normalized_projection_volume",
+  "domain": [
+    0,
+    9
+  ],
+  "means": {
+    "forward": 5.18134325385471,
+    "reverse": 0.19278324088736457,
+    "n_forward": 12,
+    "n_reverse": 16
+  },
+  "pairs": [
+    {
+      "experiment_id": 584511827,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.194226291406072,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 598605738,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.145433724167175,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 601476074,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.274110586361069,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 574941472,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.355836093396698,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 643483018,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.0168962938239067,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 591623061,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.0370800269517777,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 574950390,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.218859771221481,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 637365535,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.0367641117722016,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 512315551,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.158428053655428,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 307558646,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.212709982716569,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 309372716,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.294224644205565,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 309113907,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.221038094933642,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 307296433,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.242968119727717,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 307321674,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.234493161232249,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 307297141,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.259777719829012,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 309004492,
+      "source": "VISp",
+      "target": "LGd",
+      "direction": "reverse",
+      "label": "visual cortex \u2192 visual relay",
+      "short": "VISp \u2192 LGd",
+      "value": 0.18168517879727,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 480692170,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 6.97278071841901,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 292320572,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 3.44872870436943,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 263241470,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 5.19420372353057,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 298003295,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 2.97471602445509,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 479891303,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 5.43398113355765,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 731659074,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 3.71080155016364,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 479268685,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 4.28411609155051,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 479670988,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 8.53873556759096,
+      "genotype": "wild-type"
+    },
+    {
+      "experiment_id": 642811309,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 6.82685346027639,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 642177206,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 7.24560620078992,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 642480973,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 5.46017602183398,
+      "genotype": "Cre"
+    },
+    {
+      "experiment_id": 642180077,
+      "source": "LGd",
+      "target": "VISp",
+      "direction": "forward",
+      "label": "visual relay \u2192 visual cortex",
+      "short": "LGd \u2192 VISp",
+      "value": 2.08541984971937,
+      "genotype": "Cre"
+    }
+  ],
+  "caption": "Each point is one dye experiment. The thick mark is the sample mean. Values are normalized projection volume from the Allen API, not firing rates."
+}
