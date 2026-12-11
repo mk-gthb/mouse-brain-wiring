@@ -313,8 +313,9 @@ var e=Object.defineProperty,t=(t,n)=>{let r=Object.setPrototypeOf({},null);for(v
       <div class="figure">
         <div class="chart" id="geno-chart"></div>
         <p class="caption">
-          Figure 3. Same start → destination pairs under wild type (dark) vs Cre
-          (blue). Lines connect the two averages.
+          Figure 3. Same start → destination pairs under wild type (blue) vs Cre
+          (orange). Lines connect the two averages. Short notes mark VISal →
+          VISp and MOp → CP.
         </p>
         <p class="try">
           Lock start to Anterolateral visual (VISal), then switch mice between
